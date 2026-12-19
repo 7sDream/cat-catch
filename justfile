@@ -26,8 +26,8 @@ validate:
 prepare: validate
     @echo "准备构建目录..."
     mkdir -p build
-    cp -r ./{catch-script,css,img,js,lib,_locales} build/
-    cp -r ./*.{js,html} build/
+    cp -r ./{catch-script,css,img,js,lib,_locales,manifest.json} build/
+    cp -r ./*.html build/
     @echo "✅ 文件复制完成"
 
 # 检查图标文件
@@ -53,7 +53,7 @@ build-zip: prepare check-icons
     @echo "构建 ZIP 文件..."
     @cd build && \
         VERSION=$(node -p "require('./manifest.json').version") && \
-        zip -r "../cat-catch${VERSION}.zip" . && \
+        7z a -r "../cat-catch${VERSION}.zip" . && \
         echo "✅ ZIP 文件已生成: cat-catch${VERSION}.zip"
 
 # 构建CRX文件
